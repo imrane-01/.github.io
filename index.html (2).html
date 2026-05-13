@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كارتونة الموتورات الرياضية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e, #16213e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bike-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .bike-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bike-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .bike-card:hover::before {
+            left: 100%;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-color: #4ecdc4;
+        }
+
+        .bike-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .bike-card:hover .bike-image {
+            transform: scale(1.05);
+        }
+
+        .bike-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #4ecdc4;
+        }
+
+        .bike-model {
+            color: #ffd93d;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .details-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .details-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close:hover {
+            color: #ff6b6b;
+        }
+
+        .spec-group {
+            margin-bottom: 20px;
+        }
+
+        .spec-title {
+            font-size: 1.3em;
+            color: #4ecdc4;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #4ecdc4;
+            padding-bottom: 5px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .bike-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏍️ أفضل الموتورات الرياضية</h1>
+        
+        <div class="bike-grid">
+            <!-- BMW S1000RR -->
+            <div class="bike-card" onclick="openModal('s1000rr')">
+                <img src="https://images.unsplash.com/photo-1603398937357-f757d4ff93b2?w=400&h=250&fit=crop" alt="BMW S1000RR" class="bike-image">
+                <div class="bike-name">BMW S1000RR</div>
+                <div class="bike-model">الجيل الأحدث - قوة خارقة</div>
+                <button class="details-btn">عرض التفاصيل</button>
+            </div>
+
+            <!-- Honda CBR1000RR-R Fireblade -->
+            <div class="bike-card" onclick="openModal('h2r')">
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=400&h=250&fit=crop" alt="Honda CBR1000RR-R" class="bike-image">
+                <div class="bike-name">Honda CBR1000RR-R</div>
+                <div class="bike-model">Fireblade - الدقة المطلقة</div>
+                <button class="details-btn">عرض التفاصيل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal لـ BMW S1000RR -->
+    <div id="s1000rr" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('s1000rr')">&times;</span>
+            <h2 style="color: #003087; text-align: center; margin-bottom: 30px;">🏁 BMW S1000RR 2023 🏁</h2>
+            
+            <div class="spec-group">
+                <div class="spec-title">المحرك والأداء</div>
+                <div class="spec-item"><span>المحرك:</span><span>4 سلندر سعة 999cc</span></div>
+                <div class="spec-item"><span>القوة:</span><span>207 حصان @ 13,500 دورة</span></div>
+                <div class="spec-item"><span>العزم:</span><span>83 lb-ft @ 11,000 دورة</span></div>
+                <div class="spec-item"><span>السرعة القصوى:</span><span>188+ ميل/ساعة</span></div>
+            </div>
+
+            <div class="spec-group">
+                <div class="spec-title">الإطارات والفرامل</div>
+                <div class="spec-item"><span>الإطارات الأمامية:</span><span>120/70 ZR17</span></div>
+                <div class="spec-item"><span>الإطارات الخلفية:</span><span>190/55 ZR17</span></div>
+                <div class="spec-item"><span>الفرامل الأمامية:</span><span>320mm قرص مزدوج</span></div>
+                <div class="spec-item"><span>الفرامل الخلفية:</span><span>220mm قرص واحد</span></div>
+            </div>
+
+            <div class="spec-group">
+                <div class="spec-title">الأبعاد والوزن</div>
+                <div class="spec-item"><span>الوزن:</span><span>434 رطل (جاف)</span></div>
+                <div class="spec-item"><span>ارتفاع المقعد:</span><span>32.4 إنش</span></div>
+                <div class="spec-item"><span>سعة الخزان:</span><span>16.2 لتر</span></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; color: #ff6b6b; font-weight: bold;">
+                🔥 الملك المطلق للسباقات الإلكترونية!
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal لـ Honda CBR1000RR-R -->
+    <div id="h2r" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('h2r')">&times;</span>
+            <h2 style="color: #d81e05; text-align: center; margin-bottom: 30px;">🔥 Honda CBR1000RR-R Fireblade 2023 🔥</h2>
+            
+            <div class="spec-group">
+                <div class="spec-title">المحرك والأداء</div>
+                <div class="spec-item"><span>المحرك:</span><span>4 سلندر سعة 999cc</span></div>
+                <div class="spec-item"><span>القوة:</span><span>214 حصان @ 14,500 دورة</span></div>
+                <div class="spec-item"><span>العزم:</span><span>83 lb-ft @ 12,500 دورة</span></div>
+                <div class="spec-item"><span>السرعة القصوى:</span><span>186+ ميل/ساعة</span></div>
+            </div>
+
+            <div class="spec-group">
+                <div class="spec-title">الإطارات والفرامل</div>
+                <div class="spec-item"><span>الإطارات الأمامية:</span><span>120/70 ZR17</span></div>
+                <div class="spec-item"><span>الإطارات الخلفية:</span><span>200/55 ZR17</span></div>
+                <div class="spec-item"><span>الفرامل الأمامية:</span><span>330mm قرص مزدوج Brembo</span></div>
+                <div class="spec-item"><span>الفرامل الخلفية:</span><span>220mm قرص واحد</span></div>
+            </div>
+
+            <div class="spec-group">
+                <div class="spec-title">الأبعاد والوزن</div>
+                <div class="spec-item"><span>الوزن:</span><span>443 رطل (جاف)</span></div>
+                <div class="spec-item"><span>ارتفاع المقعد:</span><span>32.3 إنش</span></div>
+                <div class="spec-item"><span>سعة الخزان:</span><span>16.1 لتر</span></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; color: #1976d2; font-weight: bold;">
+                ⚡ دقة يابانية لا تُضاهى في السباق!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(bikeId) {
+            document.getElementById(bikeId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(bikeId) {
+            document.getElementById(bikeId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // إغلاق المودال عند الضغط خارج المحتوى
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // إغلاق المودال بـ ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
